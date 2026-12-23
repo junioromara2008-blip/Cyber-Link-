@@ -114,7 +114,7 @@ export default function ChatApp() {
     setBusy(true); setNotice("");
     try {
       if (authMode==="signup") {
-        const {data,error} = await supabase.auth.signUp({email,password,options:{data:{display_name:name}}});
+        const {data,error} = await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin,data:{display_name:name}}});
         if (error) throw error;
         if (!data.session) setNotice("Check your email to confirm your account, then sign in.");
         else setNotice("Account created.");
